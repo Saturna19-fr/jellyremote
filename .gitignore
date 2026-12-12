@@ -1,0 +1,7 @@
+.DS_Store
+*.zip
+*.ipa
+ios/*.xcodeproj
+ios/JellyRemote/Info.plist
+ios/build/
+xcuserdata/

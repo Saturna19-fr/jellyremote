@@ -1,0 +1,42 @@
+name: iOS
+
+# Build à chaque changement de ios/, release (IPA non signée) sur un tag ios-v*.
+on:
+  push:
+    branches: ["**"]
+    tags: ["ios-v*"]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build
+        working-directory: ios
+        run: |
+          VERSION=0.0.0
+          if [[ "$GITHUB_REF" == refs/tags/ios-v* ]]; then VERSION="${GITHUB_REF_NAME#ios-v}"; fi
+          xcodebuild build \
+            -project JellyRemote.xcodeproj -scheme JellyRemote \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/JellyRemote.app Payload/
+          zip -qr "JellyRemote-$VERSION.ipa" Payload
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/ios-v')
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" JellyRemote-*.ipa --title "iOS ${GITHUB_REF_NAME#ios-v}" --generate-notes

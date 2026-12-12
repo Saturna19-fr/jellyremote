@@ -1,0 +1,24 @@
+name: Release extension
+
+on:
+  push:
+    tags: ["extension-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          VERSION="${GITHUB_REF_NAME#extension-v}"
+          jq --arg v "$VERSION" '.version = $v' extension/manifest.json > manifest.tmp
+          mv manifest.tmp extension/manifest.json
+          (cd extension && zip -r "../jellyremote-extension-$VERSION.zip" .)
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" jellyremote-extension-*.zip --title "Extension ${GITHUB_REF_NAME#extension-v}" --generate-notes

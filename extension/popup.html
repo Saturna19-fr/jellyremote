@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>JellyRemote</h1>
+    <input id="server" placeholder="Serveur (http://192.168.1.10:8096)" required>
+    <input id="username" placeholder="Utilisateur" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button class="primary">Connexion</button>
+  </form>
+
+  <main id="remote" hidden>
+    <header>
+      <select id="sessions" title="Appareil"></select>
+      <button id="logout" title="Déconnexion">⏻</button>
+    </header>
+    <div id="empty" hidden>Aucune lecture en cours.</div>
+    <section id="player" hidden>
+      <img id="art" alt="">
+      <div id="title"></div>
+      <div id="subtitle"></div>
+      <input id="seek" type="range" min="0" step="1">
+      <div class="times"><span id="pos"></span><span id="dur"></span></div>
+      <div class="controls">
+        <button data-cmd="PreviousTrack" title="Précédent">⏮</button>
+        <button id="back" title="-10 s">↺</button>
+        <button id="playpause" class="primary" title="Lecture / pause"></button>
+        <button id="fwd" title="+30 s">↻</button>
+        <button data-cmd="NextTrack" title="Suivant">⏭</button>
+      </div>
+      <div class="volume">
+        <button id="mute" title="Muet"></button>
+        <input id="volume" type="range" min="0" max="100" step="1">
+      </div>
+    </section>
+  </main>
+
+  <p id="error" hidden></p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
