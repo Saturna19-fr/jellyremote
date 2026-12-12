@@ -7,7 +7,7 @@ de ton serveur Jellyfin (`/Sessions`), qui relaie les commandes à l'onglet Jell
 
 ```
 extension/   Extension Chrome (MV3, sans build)
-ios/         App iOS SwiftUI (projet généré par XcodeGen)
+ios/         App iOS SwiftUI (Xcode 16+)
 ```
 
 ## Extension
@@ -19,7 +19,7 @@ ios/         App iOS SwiftUI (projet généré par XcodeGen)
 ## iOS
 
 ```bash
-cd ios && xcodegen generate && open JellyRemote.xcodeproj
+open ios/JellyRemote.xcodeproj
 ```
 
 ## Releases
@@ -29,4 +29,4 @@ Automatiques à chaque push sur `main`, dès que la version n'a pas encore de re
 | Version à incrémenter | Résultat |
 | --- | --- |
 | `version` dans `extension/manifest.json` | Release `extension-vX.Y.Z` avec le zip de l'extension |
-| `MARKETING_VERSION` dans `ios/project.yml` | Release `ios-vX.Y.Z` avec l'IPA (non signée, à installer via AltStore / Sideloadly) |
+| Version de la cible dans Xcode (`MARKETING_VERSION`) | Release `ios-vX.Y.Z` avec l'IPA (non signée, à installer via AltStore / Sideloadly) |
