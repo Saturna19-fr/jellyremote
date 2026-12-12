@@ -24,7 +24,9 @@ cd ios && xcodegen generate && open JellyRemote.xcodeproj
 
 ## Releases
 
-| Tag | Résultat |
+Automatiques à chaque push sur `main`, dès que la version n'a pas encore de release :
+
+| Version à incrémenter | Résultat |
 | --- | --- |
-| `extension-v1.2.3` | Release GitHub avec `jellyremote-extension-1.2.3.zip` |
-| `ios-v1.2.3` | Release GitHub avec `JellyRemote-1.2.3.ipa` (non signée, à installer via AltStore / Sideloadly) |
+| `version` dans `extension/manifest.json` | Release `extension-vX.Y.Z` avec le zip de l'extension |
+| `MARKETING_VERSION` dans `ios/project.yml` | Release `ios-vX.Y.Z` avec l'IPA (non signée, à installer via AltStore / Sideloadly) |
